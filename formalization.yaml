@@ -1,0 +1,59 @@
+version: v0.4
+project:
+  name: 'JSP-000626: Vaughan''s Three-Fold Erdős–Fuchs Impossibility Theorem (Erdős #764)'
+  description: 'Unconditional Lean 4 formalization of Erdős Problem #764 (JSP-000626) and Vaughan''s stronger
+    1972 theorem [Va72]: for every A ⊆ ℕ and c > 0, the cumulative 3-fold representation sum cannot equal
+    c N + o(N^{1/4} / sqrt(log N)) (and in particular cannot equal c N + O(1)), proved via a quarter-power
+    radial-derivative weighted mean-square lower bound.'
+  authors:
+  - haoruilee
+  responsible_maintainers:
+  - haoruilee
+  license: Apache-2.0
+classification:
+  arxiv:
+  - math.NT
+  msc2020:
+  - 11B34
+  - 11L07
+  - 68V20
+sources:
+- title: On the addition of sequences of integers
+  authors:
+  - Robert C. Vaughan
+  type: paper
+  location: https://doi.org/10.1016/0022-314X%2872%2990009-1
+  relationship: formalizes
+  note: J. Number Theory 4 (1972), 1-16.
+- title: The optimal exponent in the Erdős–Fuchs theorem for k-fold sums
+  authors:
+  - Xiao-Hui Yan
+  type: paper
+  location: https://arxiv.org/abs/2611.30890
+  relationship: background
+  note: Streamlined radial-derivative weighted mean-square argument adapted for the 3-fold case.
+status:
+  scope: Complete unconditional proof of both Erdos764.erdos_764 (O(1)) and Erdos764.erdos_764.variants.vaughan
+    (o(N^{1/4} / sqrt(log N))) for all A ⊆ ℕ and c > 0.
+  proof_commit: 9632f92056cf15ba6fbba3eb499c356fb5d5154c
+  toolchain: leanprover/lean4:v4.36.0
+  target_theorems:
+  - Erdos764.erdos_764
+  - Erdos764.erdos_764.variants.vaughan
+  - JSP000626.erdos_764_quarter_power
+  - JSP000626.exists_weightedEnergy_lower
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    framework: AI coding agents under human direction and independent verification
+    prompting_notes: Directed, reviewed, and verified by @haoruilee; all target theorems are kernel-checked
+      with zero sorry, zero custom axioms, and zero native_decide.
+review:
+  status: Pre-submission mechanical verification completed (lean-verify audit.py, --trust=0, standard
+    axioms only); independent maintainer review pending.
