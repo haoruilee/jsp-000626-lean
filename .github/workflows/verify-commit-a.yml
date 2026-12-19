@@ -1,0 +1,49 @@
+name: Verify Proof Commit A (9632f92056cf)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  verify-commit-a:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Checkout immutable Proof Commit A (9632f92056cf15ba6fbba3eb499c356fb5d5154c)
+        uses: actions/checkout@v4
+        with:
+          ref: 9632f92056cf15ba6fbba3eb499c356fb5d5154c
+
+      - name: Verify exact Commit A SHA
+        run: |
+          test "$(git rev-parse HEAD)" = "9632f92056cf15ba6fbba3eb499c356fb5d5154c"
+          git status --short
+
+      - name: Install elan and pinned Lean toolchain
+        run: |
+          curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" show
+
+      - name: Hydrate Mathlib cache and build clean from source
+        run: |
+          lake exe cache get
+          lake build JSP000626
+
+      - name: Run --trust=0, per-leaf-module leanchecker, and axiom audit on Commit A
+        run: |
+          lake env lean --trust=0 -DwarningAsError=true JSP000626/Defs.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000626/FourierKernel.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000626/RadialEstimate.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000626/Main.lean
+          lake env lean --trust=0 -DwarningAsError=true JSP000626.lean
+          lake env leanchecker JSP000626.Defs
+          lake env leanchecker JSP000626.FourierKernel
+          lake env leanchecker JSP000626.RadialEstimate
+          lake env leanchecker JSP000626.Main
+          lake env lean --stdin <<'EOF'
+          import JSP000626
+          #print axioms JSP000626.erdos_764_quarter_power
+          #print axioms JSP000626.exists_weightedEnergy_lower
+          EOF
