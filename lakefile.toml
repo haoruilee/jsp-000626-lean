@@ -16,3 +16,13 @@ rev = "91adefe6461210c45db016e24d90cbff62062886"
 
 [[lean_lib]]
 name = "JSP000626"
+
+[[lean_lib]]
+name = "verification"
+globs = ["verification.*"]
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"

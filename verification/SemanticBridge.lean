@@ -13,7 +13,9 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 -/
-import JSP000626
+module
+
+public import JSP000626
 
 /-!
 # Independent Semantic Bridge for JSP-000626 (Erdős Problem #764 / Vaughan 1972)
@@ -25,6 +27,8 @@ Verifies without modifying any file of proof commit `9632f92056cf15ba6fbba3eb499
    verbatim under the classical convolution-free ordered-triple cardinality definition
    `#{(a, b, d) ∈ A³ : a + b + d ≤ N}`.
 -/
+
+@[expose] public section
 
 namespace JSP000626Audit
 
