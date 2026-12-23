@@ -45,3 +45,7 @@ $\sum_{n \le N} 1_A \ast 1_A \ast 1_A(n) = c N + o(N^{1/4} / \sqrt{\log N})$ for
   726–732, and **Xiao-Hui Yan**, *The optimal exponent in the Erdős–Fuchs theorem for $k$-fold
   sums* (`arXiv:2611.30890`). Radial-derivative and Fejér-tent weighted mean-square proof
   technique adapted in `JSP000626/RadialEstimate.lean`.
+
+## Palomar Branch Dependency Simplification (`palomar-v4.36.0`)
+
+On `palomar-v4.36.0`, the unused `FormalPapers` / `TauCeti` / `cslib` dependency chain has been removed; this branch depends directly on `leanprover-community/mathlib4` at pinned commit `fc4f59e577feb1a4956671bc04ac18aaaf8cd842` (`v4.36.0`, Apache-2.0) only.
